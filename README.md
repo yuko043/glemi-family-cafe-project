@@ -1,5 +1,69 @@
-# Vue 3 + Vite
+# GLEMI Family Cafe ☕
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+## Опис проєкту
+GLEMI Family Cafe — сайт-каталог кав'ярні, створений із використанням Vue.js 3 та Vite.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+Сайт дозволяє переглядати меню напоїв, шукати товари, фільтрувати їх за категоріями, додавати товари до кошика та оформлювати замовлення.
+
+Також реалізована бонусна система лояльності з кешбеком 3% та особистим кабінетом клієнта.
+
+## Основні можливості
+- Каталог напоїв.
+- Пошук товарів за назвою.
+- Фільтрація за категоріями.
+- Додавання та видалення товарів із кошика.
+- Зміна кількості товарів.
+- Збереження кошика в LocalStorage.
+- Оформлення замовлення.
+- Генерація номера замовлення.
+- Бонусна картка клієнта.
+- Кешбек 3% з кожного замовлення.
+- Особистий кабінет та історія замовлень.
+- Адаптивний дизайн.
+
+## Технології
+- Vue.js 3
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+- LocalStorage
+
+## Як запустити проєкт
+
+1. Клонувати репозиторій:
+   `git clone https://github.com/yuko043/glemi-family-cafe-project.git`
+
+2. Перейти до папки проєкту:
+   `cd glemi-family-cafe-project`
+
+3. Встановити залежності:
+   `npm install`
+
+4. Запустити:
+   `npm run dev`
+
+## Автор
+Юлія Конюченко
+
+## Скріншоти
+
+## Скріншоти проєкту
+
+### Головна сторінка
+![Головна сторінка](screenshots/home.png)
+
+### Каталог напоїв
+![Меню](screenshots/menu.png)
+
+### Кошик
+![Кошик](screenshots/cart.png)
+
+### Оформлення замовлення
+![Замовлення](screenshots/order.png)
+
+### Особистий кабінет
+![Бонусна картка](screenshots/loyalty.png)
+
+### Адаптивна версія
+![Мобільна версія](screenshots/mobile.png)
