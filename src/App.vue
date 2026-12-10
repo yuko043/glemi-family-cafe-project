@@ -1,13 +1,13 @@
-
 <script setup>
 import { ref, computed, watch } from 'vue';
 import { products } from './data/products';
 import ProductCard from './components/ProductCard.vue';
 import CartItem from './components/CartItem.vue';
+import cafeLogo from './assets/cafe/лого.jpg';
+import cafeInterior1 from './assets/cafe/інтер\'єр 1.jpg';
+import cafeInterior2 from './assets/cafe/інтер\'єр 2.jpg';
 
-// ===================================
 // ПОШУК І ФІЛЬТРИ
-// ===================================
 
 const searchQuery = ref('');
 const selectedCategory = ref('Усі');
@@ -25,9 +25,7 @@ const filteredProducts = computed(() => {
   });
 });
 
-// ===================================
 // КОШИК
-// ===================================
 
 const cart = ref([]);
 
@@ -73,9 +71,7 @@ function removeFromCart(id) {
   cart.value = cart.value.filter(p => p.id !== id);
 }
 
-// ===================================
 // БАЗА КЛІЄНТІВ
-// ===================================
 
 const customers = ref({});
 
@@ -126,9 +122,7 @@ function cashback(amount) {
   return Math.round(amount * 3) / 100;
 }
 
-// ===================================
 // ОСОБИСТИЙ КАБІНЕТ
-// ===================================
 
 const showAccount = ref(false);
 const accountPhoneInput = ref('');
@@ -171,9 +165,7 @@ function logoutAccount() {
   accountPhoneInput.value = '';
 }
 
-// ===================================
 // ФОРМА ЗАМОВЛЕННЯ
-// ===================================
 
 const customerName = ref('');
 const customerPhone = ref('');
@@ -210,9 +202,7 @@ const cashbackPreview = computed(() =>
   cashback(amountToPay.value)
 );
 
-// ===================================
 // НОМЕР ЗАМОВЛЕННЯ
-// ===================================
 
 const orderNumber = ref(
   Number(localStorage.getItem('glemi-order-number') || 0)
@@ -220,9 +210,7 @@ const orderNumber = ref(
 
 const orderConfirmation = ref(null);
 
-// ===================================
 // ОФОРМЛЕННЯ ЗАМОВЛЕННЯ
-// ===================================
 
 function submitOrder() {
   if (!cart.value.length) return;
@@ -338,7 +326,6 @@ function submitOrder() {
 function closeConfirmation() {
   orderConfirmation.value = null;
 }
-
 </script>
 
 <template>
@@ -346,7 +333,9 @@ function closeConfirmation() {
 
     <!-- ШАПКА -->
     <header class="header">
-      <a href="#home" class="logo">GLEMI</a>
+      <a href="#home" class="logo logo-brand" aria-label="GLEMI Family Cafe — на головну">
+        <img :src="cafeLogo" alt="Логотип GLEMI Family Cafe" />
+      </a>
 
       <nav>
         <a href="#home">Головна</a>
@@ -371,15 +360,44 @@ function closeConfirmation() {
 
     <!-- ГОЛОВНА -->
     <section id="home" class="hero">
-      <p>GLEMI FAMILY CAFE</p>
+      <div class="hero-content">
+        <p class="hero-eyebrow">GLEMI FAMILY CAFE</p>
+        <h1>Кава, затишок<br />і гарний настрій</h1>
+        <p>Місце, де ароматна кава зустрічається з теплом і турботою.</p>
+        <a href="#menu" class="main-button">Переглянути меню</a>
+      </div>
 
-      <h1>Кава, затишок<br />і гарний настрій</h1>
+      <div class="hero-photo-wrap">
+        <img
+          :src="cafeInterior1"
+          alt="Інтер'єр кав'ярні GLEMI Family Cafe"
+          class="hero-photo"
+        />
+        <span class="hero-photo-note">Твій затишний куточок GLEMI ☕</span>
+      </div>
+    </section>
 
-      <p>Улюблені напої для твого гарного дня.</p>
+    <!-- ПРО КАВ'ЯРНЮ -->
+    <section class="cafe-story" aria-labelledby="cafe-story-title">
+      <div class="cafe-story-copy">
+        <p class="section-eyebrow">ТРОХИ ПРО НАС</p>
+        <h2 id="cafe-story-title">Тут починаються маленькі моменти щастя</h2>
+        <p>
+          GLEMI Family Cafe — простір для зустрічей, смачної кави
+          та неспішних розмов. Заходь на улюблений напій і
+          залишайся заради атмосфери.
+        </p>
+        <a href="#menu" class="story-link">
+          Обрати напій <span aria-hidden="true">→</span>
+        </a>
+      </div>
 
-      <a href="#menu" class="main-button">
-        Переглянути меню
-      </a>
+      <div class="cafe-gallery">
+        <img
+          :src="cafeInterior2"
+          alt="Затишна зала GLEMI Family Cafe"
+        />
+      </div>
     </section>
 
     <!-- МЕНЮ -->
@@ -446,7 +464,6 @@ function closeConfirmation() {
         <!-- ОФОРМЛЕННЯ -->
         <form class="order-form" @submit.prevent="submitOrder">
           <h2>Оформити замовлення</h2>
-
           <p>Залиш свої дані, і ми підготуємо каву до твого приходу ☕</p>
 
           <div class="form-group">
@@ -474,7 +491,6 @@ function closeConfirmation() {
 
           <div v-if="formCustomer" class="loyalty-checkout">
             <h3>💛 Твоя картка GLEMI</h3>
-
             <p>
               Доступно бонусів:
               <strong>{{ availableBonuses.toFixed(2) }} грн</strong>
@@ -552,7 +568,6 @@ function closeConfirmation() {
       <!-- ПІДТВЕРДЖЕННЯ -->
       <div v-if="orderConfirmation" class="order-success">
         <h2>Дякуємо за замовлення! 💛</h2>
-
         <p>Твоє замовлення успішно оформлено.</p>
 
         <div class="order-number">
@@ -566,7 +581,6 @@ function closeConfirmation() {
         <p><strong>Отримання:</strong> {{ orderConfirmation.type }}</p>
 
         <h3>Замовлені товари:</h3>
-
         <p v-for="item in orderConfirmation.items" :key="item.id">
           {{ item.name }} × {{ item.quantity }}
         </p>
@@ -583,7 +597,10 @@ function closeConfirmation() {
         <div class="cashback-result">
           <h3>🎁 Тобі нараховано кешбек!</h3>
           <strong>+{{ orderConfirmation.cashbackEarned.toFixed(2) }} грн</strong>
-          <p>Твій новий баланс: {{ orderConfirmation.balance.toFixed(2) }} грн</p>
+          <p>
+            Твій новий баланс:
+            {{ orderConfirmation.balance.toFixed(2) }} грн
+          </p>
         </div>
 
         <div class="confirmation-actions">
@@ -607,10 +624,7 @@ function closeConfirmation() {
       <p>Кава, затишок і гарний настрій.</p>
     </footer>
 
-    <!-- ================================= -->
     <!-- ОСОБИСТИЙ КАБІНЕТ -->
-    <!-- ================================= -->
-
     <Teleport to="body">
       <div
         v-if="showAccount"
@@ -618,7 +632,6 @@ function closeConfirmation() {
         @click.self="closeAccount"
       >
         <div class="glemi-modal">
-
           <button
             type="button"
             class="glemi-modal-close"
@@ -638,7 +651,6 @@ function closeConfirmation() {
             @submit.prevent="searchAccount"
           >
             <label for="accountPhone">Номер телефону</label>
-
             <input
               id="accountPhone"
               v-model="accountPhoneInput"
@@ -658,11 +670,7 @@ function closeConfirmation() {
             class="glemi-account-message"
           >
             <h3>Картку не знайдено 😔</h3>
-
-            <p>
-              За цим номером ще немає оформлених замовлень.
-            </p>
-
+            <p>За цим номером ще немає оформлених замовлень.</p>
             <p>
               Оформи перше замовлення в GLEMI,
               щоб отримати бонусну картку.
@@ -675,12 +683,10 @@ function closeConfirmation() {
             class="glemi-account-message"
           >
             <h3>Раді тебе бачити!</h3>
-
             <p>
               Введи номер телефону, який використовувався
               під час оформлення замовлення.
             </p>
-
             <p>
               Тут ти зможеш переглядати свої бонуси
               та історію покупок.
@@ -702,14 +708,12 @@ function closeConfirmation() {
 
               <div class="glemi-balance">
                 <span>Твій бонусний баланс</span>
-
                 <strong>
                   {{ Number(accountCustomer.cashback || 0).toFixed(2) }} грн
                 </strong>
               </div>
 
               <p>Кешбек: <strong>3%</strong> з кожного замовлення</p>
-
               <p>
                 Усього замовлень:
                 <strong>{{ accountCustomer.orders?.length || 0 }}</strong>
@@ -770,17 +774,13 @@ function closeConfirmation() {
               Вийти з картки
             </button>
           </div>
-
         </div>
       </div>
     </Teleport>
-
   </div>
 </template>
 
 <style>
-/* КНОПКА ОСОБИСТОГО КАБІНЕТУ */
-
 .header-actions {
   display: flex;
   align-items: center;
@@ -807,8 +807,6 @@ function closeConfirmation() {
   transform: translateY(-2px);
 }
 
-/* ФОН МОДАЛЬНОГО ВІКНА */
-
 .glemi-modal-backdrop {
   position: fixed !important;
   inset: 0 !important;
@@ -820,8 +818,6 @@ function closeConfirmation() {
   padding: 20px;
   overflow-y: auto;
 }
-
-/* САМЕ ВІКНО */
 
 .glemi-modal {
   position: relative;
@@ -868,8 +864,6 @@ function closeConfirmation() {
   font-size: 18px;
 }
 
-/* ФОРМА ПОШУКУ */
-
 .glemi-login {
   background: #f3e9db;
   border-radius: 22px;
@@ -912,8 +906,6 @@ function closeConfirmation() {
   background: #d1df91;
 }
 
-/* ПОВІДОМЛЕННЯ */
-
 .glemi-account-message {
   background: #f3e9db;
   border-radius: 22px;
@@ -927,8 +919,6 @@ function closeConfirmation() {
 .glemi-account-message h3 {
   margin-top: 0;
 }
-
-/* ПРОФІЛЬ */
 
 .glemi-profile-card {
   background: #f3e9db;
@@ -998,8 +988,6 @@ function closeConfirmation() {
   cursor: pointer;
   margin-top: 20px;
 }
-
-/* АДАПТИВНІСТЬ */
 
 @media (max-width: 600px) {
   .glemi-modal-backdrop {
